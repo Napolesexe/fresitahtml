@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresita - Servidor FiveM Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #050505 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(219, 39, 119, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(219, 39, 119, 1), 0 0 30px rgba(139, 0, 139, 0.8); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid #db2777;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #db2777;
+            text-decoration: none;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #db2777;
+        }
+
+        .btn-nav {
+            background: #db2777;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-nav:hover {
+            background: #c01666;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, rgba(219, 39, 119, 0.1), rgba(0, 0, 0, 0.9));
+            padding: 100px 5% 80px;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid rgba(219, 39, 119, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #db2777;
+            font-weight: 800;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #db2777;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #c01666;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #db2777;
+            color: #db2777;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(219, 39, 119, 0.1);
+        }
+
+        /* CONTENEDOR CATEGORÍAS */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* CATEGORÍAS PRINCIPALES */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 80px 0;
+            margin: 0 auto;
+            max-width: 1400px;
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(219, 39, 119, 0.05), rgba(0, 0, 0, 0.8));
+            padding: 2.5rem;
+            border-left: 4px solid #db2777;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .category-card:hover {
+            background: linear-gradient(135deg, rgba(219, 39, 119, 0.15), rgba(0, 0, 0, 0.9));
+            transform: translateX(10px);
+            border-left-color: #ff1493;
+        }
+
+        .category-card h2 {
+            color: #db2777;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .category-card p {
+            color: #999;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* SECCIONES EXPANDIBLES */
+        .section {
+            margin-bottom: 0;
+            background: #000;
+            border-bottom: 1px solid rgba(219, 39, 119, 0.2);
+        }
+
+        .section-title {
+            padding: 2rem 5%;
+            background: linear-gradient(90deg, rgba(219, 39, 119, 0.1), rgba(0, 0, 0, 0.9));
+            border-bottom: 2px solid #db2777;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .section-title:hover {
+            background: linear-gradient(90deg, rgba(219, 39, 119, 0.2), rgba(0, 0, 0, 0.95));
+            padding-left: 6%;
+        }
+
+        .section-title h2 {
+            color: #db2777;
+            font-size: 1.8rem;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .section-title.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .section-content.active {
+            max-height: 2000px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .content-inner {
+            padding: 2rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .item {
+            background: rgba(219, 39, 119, 0.05);
+            padding: 1.5rem;
+            border-left: 3px solid #db2777;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .item:hover {
+            background: rgba(219, 39, 119, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .item h3 {
+            color: #db2777;
+            margin-bottom: 0.5rem;
+        }
+
+        .item p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .item ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .item li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #ccc;
+        }
+
+        .item li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #db2777;
+        }
+
+        /* CONEXIÓN RÁPIDA */
+        .quick-connect {
+            background: linear-gradient(135deg, rgba(219, 39, 119, 0.15), rgba(0, 0, 0, 0.95));
+            border: 2px solid #db2777;
+            padding: 3rem;
+            text-align: center;
+            margin: 80px 5%;
+            border-radius: 4px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideIn 1s ease-out;
+        }
+
+        .quick-connect h2 {
+            color: #db2777;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .ip-box {
+            background: #000;
+            padding: 20px;
+            border: 1px solid #db2777;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .copy-btn {
+            background: #db2777;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #c01666;
+        }
+
+        .status-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .status-item {
+            background: rgba(219, 39, 119, 0.1);
+            padding: 1.5rem;
+            border-radius: 4px;
+            border-left: 3px solid #db2777;
+        }
+
+        .status-item strong {
+            color: #db2777;
+        }
+
+        .status-online {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            border-top: 2px solid #db2777;
+            padding: 3rem 5%;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer h3 {
+            color: #db2777;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: #db2777;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff1493;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .status-info {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav>
+        <a href="#inicio" class="logo">🍓 FRESITA</a>
+        <ul class="nav-links">
+            <li><a href="#conexion">Conexión</a></li>
+            <li><a href="#caracteristicas">Características</a></li>
+            <li><a href="#reglas">Reglas</a></li>
+            <li><a href="#staff">Staff</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#" class="btn-nav">Discord</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <h1>FRESITA ROLEPLAY</h1>
+        <p>Servidor FiveM Premium con la mejor experiencia de Roleplay</p>
+        <div class="hero-buttons">
+            <a href="fivem://connect 185.195.xxx.xxx:30120" class="btn">Conectar Ahora</a>
+            <a href="#conexion" class="btn btn-secondary">Cómo Conectar</a>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS PRINCIPALES -->
+    <div class="categories">
+        <div class="category-card">
+            <div class="category-icon">🎮</div>
+            <h2>Servidor</h2>
+            <p>Información del servidor, IP, estado y requisitos técnicos para conectarte.</p>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">📋</div>
+            <h2>Reglas</h2>
+            <p>Normas generales, roleplay, combate y sanciones del servidor.</p>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">👥</div>
+            <h2>Staff</h2>
+            <p>Administradores y moderadores disponibles para ayudarte.</p>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">💬</div>
+            <h2>Soporte</h2>
+            <p>Formularios de whitelist, reportes y apelaciones de ban.</p>
+        </div>
+    </div>
+
+    <!-- CONEXIÓN RÁPIDA -->
+    <div class="quick-connect" id="conexion">
+        <h2>Conecta al Servidor</h2>
+        <p style="color: #999; margin-bottom: 1.5rem;">IP Directa</p>
+        <div class="ip-box">
+            <span>185.195.xxx.xxx:30120</span>
+            <button class="copy-btn" onclick="copiarIP()">Copiar IP</button>
+        </div>
+        <a href="fivem://connect 185.195.xxx.xxx:30120" class="btn" style="width: 100%; margin-top: 1rem;">Conectar con FiveM</a>
+        <div class="status-info">
+            <div class="status-item">
+                <strong>Estado:</strong> <span class="status-online">● ONLINE</span>
+            </div>
+            <div class="status-item">
+                <strong>Jugadores:</strong> <span>187/250</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARACTERISTICAS -->
+    <div class="section" id="caracteristicas">
+        <div class="section-title" onclick="toggleSection(this)">
+            <h2>⚙️ Características del Servidor</h2>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="content-inner">
+                <div class="item">
+                    <h3>💰 Economía Realista</h3>
+                    <p>Sistema de dinero avanzado con empleos variados, comercio y estabilidad económica.</p>
+                </div>
+                <div class="item">
+                    <h3>🏢 Jobs y Empleos</h3>
+                    <p>Taxi, Abogado, Policía, Médico, Mecánico, Agricultor y muchos más.</p>
+                </div>
+                <div class="item">
+                    <h3>🚗 Vehículos Premium</h3>
+                    <p>50+ vehículos personalizados con tunning, modificaciones y tuneados únicos.</p>
+                </div>
+                <div class="item">
+                    <h3>🏠 Propiedades y Casas</h3>
+                    <p>Sistema de compra, venta y decoración de propiedades con almacenamiento.</p>
+                </div>
+                <div class="item">
+                    <h3>🎪 Eventos Semanales</h3>
+                    <p>Carreras, casinos, conciertos, combates RP y eventos especiales cada semana.</p>
+                </div>
+                <div class="item">
+                    <h3>🎒 Inventario Dinámico</h3>
+                    <p>Sistema de peso realista para objetos, dinero y equipamiento completo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGLAS -->
+    <div class="section" id="reglas">
+        <div class="section-title" onclick="toggleSection(this)">
+            <h2>📋 Reglas del Servidor</h2>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="content-inner">
+                <div class="item">
+                    <h3>⚖️ Reglamento General</h3>
+                    <ul>
+                        <li>Respeto entre jugadores en todo momento</li>
+                        <li>Prohibido spam y flood en chat</li>
+                        <li>Lenguaje adecuado y sin ofensas</li>
+                        <li>Sin cheats, hacks ni exploits</li>
+                        <li>Prohibido vender cuentas</li>
+                    </ul>
+                </div>
+                <div class="item">
+                    <h3>🎭 Normas de Roleplay</h3>
+                    <ul>
+                        <li>Mantener personaje en todo momento</li>
+                        <li>Sin metagaming ni powergaming</li>
+                        <li>Comunicación IC/OOC correcta</li>
+                        <li>Respetar conflictos RP entre facciones</li>
+                        <li>Whitelist obligatoria</li>
+                    </ul>
+                </div>
+                <div class="item">
+                    <h3>⚔️ Normas de Combate</h3>
+                    <ul>
+                        <li>Combat logging terminantemente prohibido</li>
+                        <li>Fair play en PvP y combates</li>
+                        <li>Sin exploits de armas o mecánicas</li>
+                        <li>Respetar zonas seguras y No PvP</li>
+                        <li>RDM (Random Death Match) punible</li>
+                    </ul>
+                </div>
+                <div class="item">
+                    <h3>🚗 Vehículos y Conducción</h3>
+                    <ul>
+                        <li>Velocidad controlada en áreas urbanas</li>
+                        <li>Estacionar vehículos correctamente</li>
+                        <li>Sin modificaciones prohibidas</li>
+                        <li>Respetar normas de tráfico</li>
+                        <li>No circular a velocidad extrema innecesariamente</li>
+                    </ul>
+                </div>
+                <div class="item">
+                    <h3>🔐 Seguridad y Cuentas</h3>
+                    <ul>
+                        <li>No compartir cuentas con otros jugadores</li>
+                        <li>No vender ni regalar personajes</li>
+                        <li>Contraseña fuerte y segura requerida</li>
+                        <li>Discord verificado obligatorio</li>
+                        <li>Edad mínima: 16 años</li>
+                    </ul>
+                </div>
+                <div class="item">
+                    <h3>🚫 Sistema de Sanciones</h3>
+                    <ul>
+                        <li>1ª Infracción: Advertencia</li>
+                        <li>2ª Infracción: Kick del servidor</li>
+                        <li>3ª Infracción: Ban temporal</li>
+                        <li>Reincidencia: Ban permanente</li>
+                        <li>Opción de apelación disponible</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAFF -->
+    <div class="section" id="staff">
+        <div class="section-title" onclick="toggleSection(this)">
+            <h2>👮 Staff del Servidor</h2>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="content-inner">
+                <div class="item">
+                    <h3>👑 Shadow</h3>
+                    <p><strong>Rol:</strong> Fundador</p>
+                    <p><strong>Disponible:</strong> 20:00 - 23:00</p>
+                    <p>Responsable del servidor y decisiones finales.</p>
+                </div>
+                <div class="item">
+                    <h3>🔴 ProAdmin</h3>
+                    <p><strong>Rol:</strong> Admin Principal</p>
+                    <p><strong>Disponible:</strong> 18:00 - 02:00</p>
+                    <p>Gestión de jugadores y conflictos RP.</p>
+                </div>
+                <div class="item">
+                    <h3>🟠 ModeralZ</h3>
+                    <p><strong>Rol:</strong> Moderador</p>
+                    <p><strong>Disponible:</strong> 17:00 - 23:00</p>
+                    <p>Vigilancia de reglas y soporte general.</p>
+                </div>
+                <div class="item">
+                    <h3>🟡 SuportGG</h3>
+                    <p><strong>Rol:</strong> Soporte Técnico</p>
+                    <p><strong>Disponible:</strong> 16:00 - 00:00</p>
+                    <p>Ayuda técnica y problemas de conexión.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="section" id="contacto">
+        <div class="section-title" onclick="toggleSection(this)">
+            <h2>💬 Contacto y Soporte</h2>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="content-inner">
+                <div class="item" style="grid-column: 1 / -1;">
+                    <h3>📝 Solicitud de Whitelist</h3>
+                    <form style="margin-top: 1rem;">
+                        <input type="text" placeholder="Nick en el servidor" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;">
+                        <input type="text" placeholder="Discord" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;">
+                        <textarea placeholder="Historia de tu personaje..." rows="4" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;"></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Enviar Solicitud</button>
+                    </form>
+                </div>
+                <div class="item" style="grid-column: 1 / -1;">
+                    <h3>⚠️ Reportar Jugador</h3>
+                    <form style="margin-top: 1rem;">
+                        <input type="text" placeholder="Tu nick" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;">
+                        <input type="text" placeholder="Nick del reportado" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;">
+                        <textarea placeholder="Descripción del problema..." rows="4" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;"></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Enviar Reporte</button>
+                    </form>
+                </div>
+                <div class="item" style="grid-column: 1 / -1;">
+                    <h3>🔨 Apelación de Ban</h3>
+                    <form style="margin-top: 1rem;">
+                        <input type="text" placeholder="Nick en el servidor" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;">
+                        <input type="text" placeholder="ID del ban" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;">
+                        <textarea placeholder="Tu apelación..." rows="4" required style="width: 100%; padding: 0.7rem; background: #1a1a1a; border: 1px solid #db2777; color: white; margin-bottom: 1rem; border-radius: 4px;"></textarea>
+                        <button type="submit" class="btn" style="width: 100%;">Enviar Apelación</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>🍓 FRESITA ROLEPLAY</h3>
+        <p>© 2024 Fresita - Servidor FiveM Premium | Todos los derechos reservados</p>
+        <div class="social-links">
+            <a href="#">Discord</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+            <a href="#">Twitter</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #666;">Hecho con ❤️ por Fresita RP</p>
+    </footer>
+
+    <script>
+        function copiarIP() {
+            const ip = "185.195.xxx.xxx:30120";
+            navigator.clipboard.writeText(ip).then(() => {
+                alert("IP copiada al portapapeles");
+            });
+        }
+
+        function toggleSection(element) {
+            const title = element;
+            const content = element.nextElementSibling;
+            
+            title.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
